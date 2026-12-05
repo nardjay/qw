@@ -1,0 +1,70 @@
+-- tic-tac-toe: you are X, the computer is O
+board = texts()
+for i in 1..10
+    board = add(board, " ")
+
+def show(texts b)
+    say ""
+    say " " + b[0] + " | " + b[1] + " | " + b[2]
+    say "---+---+---"
+    say " " + b[3] + " | " + b[4] + " | " + b[5]
+    say "---+---+---"
+    say " " + b[6] + " | " + b[7] + " | " + b[8]
+    say ""
+
+def winner(texts b) -> text
+    if b[0] is b[1] and b[1] is b[2] and b[0] is not " "
+        return b[0]
+    if b[3] is b[4] and b[4] is b[5] and b[3] is not " "
+        return b[3]
+    if b[6] is b[7] and b[7] is b[8] and b[6] is not " "
+        return b[6]
+    if b[0] is b[3] and b[3] is b[6] and b[0] is not " "
+        return b[0]
+    if b[1] is b[4] and b[4] is b[7] and b[1] is not " "
+        return b[1]
+    if b[2] is b[5] and b[5] is b[8] and b[2] is not " "
+        return b[2]
+    if b[0] is b[4] and b[4] is b[8] and b[0] is not " "
+        return b[0]
+    if b[2] is b[4] and b[4] is b[6] and b[2] is not " "
+        return b[2]
+    return " "
+
+turns = 0
+while turns < 9
+    show(board)
+    ask choice "your move (1-9): "
+    if choice is ""
+        say "bye!"
+        stop
+    p = number(choice)
+    if p < 1 or p > 9
+        say "pick 1 to 9"
+        skip
+    if board[p - 1] is not " "
+        say "that spot is taken"
+        skip
+    board[p - 1] = "X"
+    turns = turns + 1
+    w = winner(board)
+    if w is not " "
+        show(board)
+        say "{w} wins!"
+        stop
+    -- computer picks a random free square
+    while yes
+        c = rnd(1, 9)
+        if board[c - 1] is " "
+            board[c - 1] = "O"
+            stop
+    turns = turns + 1
+    w = winner(board)
+    if w is not " "
+        show(board)
+        say "{w} wins!"
+        stop
+
+if turns >= 9
+    show(board)
+    say "tie game!"

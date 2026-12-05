@@ -17,7 +17,7 @@ mod play;
 mod prelude;
 use prelude::prelude_for;
 
-const VERSION: &str = "qw 0.8.3 — quick workflow: .qw -> rust";
+const VERSION: &str = "qw 0.8.4 — quick workflow: .qw -> rust";
 
 // ---------------- diagnostics ----------------
 
@@ -484,7 +484,9 @@ impl<'a> Ex<'a> {
                 }
             };
             let code = if kind == V::Str {
-                format!("({} {} &{})", ca, op, cb)
+                // both sides are owned String values (variables via qw_at,
+                // literals via format!), so plain == / != compiles
+                format!("({} {} {})", ca, op, cb)
             } else {
                 format!("({} {} {})", ca, op, cb)
             };
@@ -1749,7 +1751,10 @@ fn tr_block(
                     format!("a 'while' needs a yes/no question, but this is {}", cond.1.name()),
                 ));
             }
-            out.push_str(&format!("while {} {{\n", cond.0));
+            // `while yes` is the beginner way to say "forever" — emit Rust's
+            // loop form so no compiler warning appears
+            let opener = if cond.0 == "true" { "loop".to_string() } else { format!("while {}", cond.0) };
+            out.push_str(&format!("{} {{\n", opener));
             let body_start = i + 1;
             let empty = !lines.get(body_start).is_some_and(|nx| nx.depth > l.depth);
             let next = if empty {
