@@ -26,7 +26,12 @@ jobs:
               $got = (Get-Content "$env:TEMP\out.txt" -Raw) -replace "`r`n", "`n"
               $want = (Get-Content $exp -Raw) -replace "`r`n", "`n"
               if ($got -eq $want) { Write-Host "pass: $($_.Name)" }
-              else { Write-Host "FAIL: $($_.Name)"; $fails++ }
+              else { Write-Host "FAIL: $($_.Name)"; $fails++
+                $g = [System.IO.File]::ReadAllBytes("$env:TEMP\out.txt")
+                $w = [System.IO.File]::ReadAllBytes($exp)
+                Write-Host ("GOT-B64: " + [Convert]::ToBase64String($g[0..([Math]::Min(199, $g.Length-1))]))
+                Write-Host ("WANT-B64: " + [Convert]::ToBase64String($w[0..([Math]::Min(199, $w.Length-1))]))
+              }
             } else { Write-Host "FAIL (no expected): $($_.Name)"; $fails++ }
           }
           if ($fails -gt 0) { exit 1 }
