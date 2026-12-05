@@ -1,0 +1,10 @@
+# again = Rust loop, stop = break, skip = continue
+n = 0
+again
+    n = n + 1
+    if n is 3
+        skip
+    if n > 5
+        stop
+    say n
+say "done, n is {n}"

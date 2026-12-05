@@ -1,0 +1,8 @@
+# numbers must behave
+say 2 + 3 * 4
+say 10 // 3
+say 10 / 4
+say 2 ** 10
+say 7 - 9
+say round(2.6)
+say len("hello")

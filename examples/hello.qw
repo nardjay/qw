@@ -1,0 +1,4 @@
+# my first qw program
+name = "World"
+say "Hello, {name}!"
+say 2 + 3 * 4

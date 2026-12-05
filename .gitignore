@@ -1,0 +1,12 @@
+# build artifacts
+/target/
+*.exe
+!qw.exe
+
+# playground autosave (user content, qw writes it at runtime)
+playground-last.qw
+
+# qw program outputs
+list.txt
+basket.txt
+test-out.txt

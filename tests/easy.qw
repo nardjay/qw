@@ -1,0 +1,12 @@
+xs = [1, 2]
+xs = add(xs, 99)
+xs = push(xs, 7)
+say xs
+say sum(xs)
+say max(xs)
+say min(xs)
+say len(xs)
+say contains(xs, 99)
+say contains("qw is fast", "fast")
+say contains(xs, 12345)
+say replace("a-b-c", "-", "+")

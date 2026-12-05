@@ -1,0 +1,6 @@
+save("line one", "test-out.txt")
+append("line two", "test-out.txt")
+whole = read("test-out.txt")
+say whole
+for item in lines("test-out.txt")
+    say "got: {item}"

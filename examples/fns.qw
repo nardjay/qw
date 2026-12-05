@@ -1,0 +1,18 @@
+def square(number x) -> number
+    return x ** 2
+
+def greet(text name) -> text
+    return "hi {name}"
+
+say square(7)
+say greet("qw")
+say 10 // 3
+say 10 / 4
+say 2 ** 10
+letters = ["a", "b", "c"]
+say len(letters)
+say pick(letters)
+yes = true
+no = false
+say yes and not no
+say 5 is 5 and 3 is not 4

@@ -1,0 +1,24 @@
+def score(numbers xs) -> number
+    return max(xs)
+
+def bump(numbers xs) -> numbers
+    xs = add(xs, 1)
+    return xs
+
+def greet(textmap m, text k) -> text
+    return "hello " + m[k]
+
+marks = [7, 9, 4]
+say score(marks)
+say bump(marks)
+say marks
+
+people = {"sam": "Sam"}
+say greet(people, "sam")
+
+def double(textmap m) -> textmap
+    m["two"] = "2"
+    return m
+
+say double(people)
+say len(people)

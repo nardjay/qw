@@ -1,0 +1,7 @@
+name = "sam"
+say "hi {name}!"
+say name.upper
+say "ABC".lower
+say split("a-b-c", "-")
+say join(["x", "y"], "+")
+say "hello".len

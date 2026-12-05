@@ -1,0 +1,24 @@
+# maps: text keys, one kind of value
+ages = {"sam": 12, "kim": 9}
+say ages["sam"]
+say ages["kim"]
+
+ages["joe"] = 40
+ages["sam"] = 13
+say ages["joe"]
+say ages["sam"]
+
+say len(ages)
+say keys(ages)
+say values(ages)
+say ages
+
+for name in ages
+    say "{name} is {ages[name]}"
+
+for k in keys(ages)
+    say "key {k}"
+
+quiz = {"capital of France": "Paris", "2+2": "4"}
+answer = quiz["capital of France"]
+say answer

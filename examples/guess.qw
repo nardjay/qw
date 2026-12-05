@@ -1,0 +1,14 @@
+-- number guessing
+secret = rnd(1, 6)
+guesses = 0
+while guesses < 3
+    ask guess "Your guess (1-6): "
+    g = number(guess)
+    guesses = guesses + 1
+    if g is secret
+        say "You got it!"
+        guesses = 3
+    else if g > secret
+        say "too high"
+    else
+        say "too low"

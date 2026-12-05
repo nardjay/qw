@@ -1,0 +1,13 @@
+# saving and reading files
+save("apples", "list.txt")
+append("bananas", "list.txt")
+append("cherries", "list.txt")
+
+story = read("list.txt")
+say "the file says: {story}"
+
+n = save("overwritten!", "list.txt")
+say "wrote {n} letters"
+
+for item in lines("list.txt")
+    say "item: {item}"

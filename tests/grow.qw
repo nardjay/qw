@@ -1,0 +1,18 @@
+todo = numbers()
+todo = add(todo, 5)
+todo = add(todo, 2)
+todo = add(todo, 9)
+say todo
+say sort(todo)
+say reverse(todo)
+say contains(todo, 9)
+say max(todo)
+say min(todo)
+say sum(todo)
+
+countries = texts()
+countries = add(countries, "japan")
+countries = add(countries, "brazil")
+say sort(countries)
+say reverse("abc")
+say replace("a-b-c", "-", "+")

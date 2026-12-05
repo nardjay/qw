@@ -1,0 +1,10 @@
+xs = [3, 1, 2]
+xs[0] = 9
+say xs
+say sum(xs)
+ages = {"sam": 12, "kim": 9}
+ages["joe"] = 40
+say ages["joe"]
+say len(ages)
+say keys(ages)
+say values(ages)

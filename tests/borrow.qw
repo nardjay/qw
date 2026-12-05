@@ -1,0 +1,20 @@
+# passing things around must never "lose" them
+def shout(text w) -> text
+    return w.upper
+name = "sam"
+say shout(name)
+say name
+
+a = "hello"
+b = a
+say a
+say b
+
+xs = ["m"]
+ys = [xs]
+xs[0] = "n"
+say ys[0][0]
+m = {"k": "v"}
+ages = {"a": m}
+ages["k2"] = m
+say ages

@@ -1,0 +1,33 @@
+name: build and test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: build
+        run: cargo build --release
+      - name: run the qw test suite
+        shell: pwsh
+        run: |
+          $env:PATH = "$env:GITHUB_WORKSPACE\target\release;$env:PATH"
+          $fails = 0; $total = 0
+          Get-ChildItem tests\*.qw | ForEach-Object {
+            $total++
+            $exp = $_.FullName -replace '\.qw$', '.expected'
+            qw run $_.FullName *> "$env:TEMP\out.txt"
+            if (Test-Path $exp) {
+              $got = (Get-Content "$env:TEMP\out.txt" -Raw) -replace "`r`n", "`n"
+              $want = (Get-Content $exp -Raw) -replace "`r`n", "`n"
+              if ($got -eq $want) { Write-Host "pass: $($_.Name)" }
+              else { Write-Host "FAIL: $($_.Name)"; $fails++ }
+            } else { Write-Host "FAIL (no expected): $($_.Name)"; $fails++ }
+          }
+          if ($fails -gt 0) { exit 1 }
+          Write-Host "ALL $total TESTS PASS"
