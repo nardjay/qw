@@ -1,5 +1,7 @@
 # qw — quick workflow
 
+[![build and test](https://github.com/nardjay/qw/actions/workflows/build.yml/badge.svg)](https://github.com/nardjay/qw/actions/workflows/build.yml)
+
 ![the qw playground](docs-playground.png)
 
 **qw** (quick workflow) is a strict, beginner-friendly language that translates to real Rust.
