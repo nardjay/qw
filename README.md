@@ -49,6 +49,23 @@ Works completely offline, only on your own PC. (In a terminal it is `qw run file
 ## How to run a .qw program
 
 ```
+qw run file.qw
+```
+
+The Windows download includes **install.bat** — double-click it once and qw is really
+installed on the machine (no admin rights needed):
+
+- qw lives in `%LOCALAPPDATA%\Programs\qw` (its own home, not your Desktop)
+- `qw` works in **any** terminal from any folder (it is on your PATH)
+- `.qw` files open in Notepad on double-click, and **Run with qw** appears in the right-click menu
+- a Start Menu shortcut **qw playground** opens the coding window
+
+Before installing, you can also just double-click `play.bat` inside the zip — nothing
+is installed, the playground simply opens.
+
+To run from the source folder instead:
+
+```
 cd C:\Users\My Computer\Desktop\qw
 target\release\qw.exe run examples\hello.qw
 ```
@@ -218,7 +235,9 @@ error[E901]: asking for item 9, but the list has 3 items — they are numbered 0
 | E905 | the program tried to read your typing but the input ended |
 | E990 | anything else — that looks like a qw bug, please report it |
 
-(Version 0.8.1: friendly runtime errors — a crash stops with a clear qw error that
+(Version 0.8.2: install.bat — real installation: program folder, PATH, .qw file
+association, Start Menu playground shortcut; playground Open a .qw file… and
+Save to file… — real files in, real files out. Version 0.8.1: friendly runtime errors — a crash stops with a clear qw error that
 points at the real line: E901 bad index, E902 missing map key, E904 number too big;
 `def main` is refused as reserved. Version 0.8.0: run cache — unchanged files rerun
 instantly; maps and lists can be def parameters and returns (nummap, textmap…,

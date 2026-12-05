@@ -17,7 +17,7 @@ mod play;
 mod prelude;
 use prelude::prelude_for;
 
-const VERSION: &str = "qw 0.8.1 — quick workflow: .qw -> rust";
+const VERSION: &str = "qw 0.8.2 — quick workflow: .qw -> rust";
 
 // ---------------- diagnostics ----------------
 

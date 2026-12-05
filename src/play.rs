@@ -307,12 +307,15 @@ const PLAY_PAGE: &str = r#"<!doctype html>
  #code{height:280px;white-space:pre;overflow:auto} #inp{height:56px;margin-top:6px}
  button{font-size:15px;padding:8px 26px;margin:8px 8px 8px 0;border:0;border-radius:8px;
    cursor:pointer;background:#7c5cff;color:#fff} #chk{background:#3a3a44}
+ #opn{background:#3a3a44} #savn{background:#2c6e49}
  h1{font-size:18px;margin:2px 0 10px;color:#b9a7ff} label{font-size:12px;color:#8a8a96}
+ #curf{color:#8a8a96;font-size:12px;margin-left:6px}
  #out{background:#101014;border:1px solid #3a3a44;border-radius:8px;padding:10px;min-height:60px;white-space:pre-wrap}
  .ok pre{margin:0;color:#d7ffd7} .err pre{margin:0;color:#ffb3b3}
  .ok{border-left:4px solid #4caf7d;padding-left:8px} .err{border-left:4px solid #e05555;padding-left:8px}
 </style></head><body>
-<h1>qw playground — write it, run it, it becomes Rust</h1>
+<h1>qw playground — write it, run it, it becomes Rust
+  <span id="curf">(scratch code — auto-saves here between visits)</span></h1>
 <textarea id="code" spellcheck="false">
 # welcome! change anything, then press Run
 name = "friend"
@@ -328,23 +331,40 @@ say ages["sam"]
 <label>input for ask (one line each, used top to bottom):</label>
 <textarea id="inp" spellcheck="false"></textarea>
 <div>
+<button id="opn" onclick="openPick()">Open a .qw file…</button>
+<input type="file" id="filepick" accept=".qw,.txt" style="display:none">
 <button onclick="go('/run')">Run</button>
 <button id="chk" onclick="go('/check')">Check</button>
-<button id="sav" onclick="save()" style="background:#2c6e49">Save</button>
+<button id="savn" onclick="saveFile()">Save to file…</button>
 <span style="color:#8a8a96;font-size:12px"> Ctrl+Enter = Run — your code auto-saves on every run</span>
 </div>
 <div id="out">press Run to see the output here</div>
 <script>
+var curName = null;  // file name from Open, remembered by Save to file…
 function go(kind){
-  var b=document.getElementById('out'); b.innerHTML='<i>running...</i>';
+  var b=document.getElementById('out'); b.innerHTML='<i>running…</i>';
   var x=new XMLHttpRequest(); x.open('POST',kind,true);
   x.onreadystatechange=function(){ if(x.readyState==4){ b.innerHTML=x.responseText; } };
   x.send(encodeURIComponent(document.getElementById('code').value)+"%0A%40%40%40%0A"+encodeURIComponent(document.getElementById('inp').value));
   fetch('/saveauto',{method:'POST',body:encodeURIComponent(document.getElementById('code').value)});
 }
-function save(){
-  fetch('/save',{method:'POST',body:encodeURIComponent(document.getElementById('code').value)})
-    .then(r=>r.text()).then(t=>{document.getElementById('out').innerHTML=t;});
+function openPick(){
+  document.getElementById('filepick').click();
+}
+document.getElementById('filepick').addEventListener('change', function(){
+  var f=this.files[0]; if(!f) return;
+  var r=new FileReader();
+  r.onload=function(){ document.getElementById('code').value=r.result;
+    curName=f.name; document.getElementById('curf').textContent='(your file: '+f.name+')';
+    document.getElementById('out').innerHTML='loaded <b>'+f.name.replace(/</g,'&lt;')+'</b> — press Run'; };
+  r.readAsText(f); this.value='';
+});
+function saveFile(){
+  var name = curName || 'my-code.qw';
+  var blob = new Blob([document.getElementById('code').value], {type:'text/plain'});
+  var a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download=name; document.body.appendChild(a); a.click(); a.remove();
+  document.getElementById('out').innerHTML='saved <b>'+name.replace(/</g,'&lt;')+'</b> — Edge puts it in Downloads (it will ask if it should keep asking)';
 }
 (function load(){
   fetch('/load').then(r=>r.text()).then(t=>{
