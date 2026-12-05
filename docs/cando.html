@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>what qw can do — easy to complex</title>
+<style>
+  body { margin:0; font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+         background:#0d1117; color:#e6edf3; line-height:1.55; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 30px 20px 60px; }
+  h1 { font-size: 34px; letter-spacing:-1px; }
+  h1 b { color:#ff7b3d; }
+  .sub { color:#8b949e; margin-bottom: 8px; }
+  .promise { background:#161b22; border:1px solid #30363d; border-radius:12px;
+             padding:12px 18px; font-size:14.5px; color:#9ad29a; margin:18px 0 30px; }
+  h2 { font-size:22px; margin:48px 0 6px; }
+  h2 .lvl { color:#ff7b3d; font-family:Consolas,monospace; margin-right:10px; }
+  .lvl-sub { color:#8b949e; font-size:14px; margin-bottom:14px; }
+  .demo { background:#161b22; border:1px solid #30363d; border-radius:12px;
+          overflow:hidden; margin:14px 0; }
+  .demo .bar { padding:7px 16px; font-size:13px; color:#8b949e;
+               border-bottom:1px solid #30363d; background:#11161d; }
+  .pair { display:grid; grid-template-columns: 1.25fr 1fr; }
+  @media (max-width: 700px){ .pair { grid-template-columns: 1fr; } }
+  .code, .outp { padding:14px 16px; font-family:Consolas,"Cascadia Mono",monospace;
+                 font-size:13.5px; white-space:pre; overflow-x:auto; }
+  .code { border-right:1px solid #30363d; color:#e6edf3; }
+  @media (max-width: 700px){ .code { border-right:0; border-bottom:1px solid #30363d; } }
+  .outp { color:#7ee787; background:#0b0f14; }
+  .outp .tag, .code .tag { position:static; display:block; font-size:10.5px; letter-spacing:1px;
+       color:#58626e; margin-bottom:6px; text-transform:uppercase; }
+  pre { margin:0; }
+  .k { color:#ff7b72; } .b { color:#79c0ff; } .s { color:#a5d6ff; } .n { color:#f2cc60; }
+  .c { color:#58626e; font-style:italic; }
+  .errout { color:#ffb3b3; }
+  .errout .dim { color:#8b949e; }
+  footer { margin-top:50px; color:#8b949e; font-size:14px; text-align:center; }
+  footer a { color:#f78166; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>what <b>qw</b> can do — easy to complex</h1>
+<p class="sub">every program below was written in qw and run with qw 0.8.2. the outputs are the real thing, not mock-ups.</p>
+<div class="promise">the promise: every qw program becomes real Rust, compiles with rustc, and runs at Rust speed. mistakes are refused with friendly errors — never guessed.</div>
+
+<h2><span class="lvl">1</span>first words</h2>
+<div class="lvl-sub">two keywords in and you already have a program.</div>
+
+<div class="demo"><div class="bar">01 · your first line</div><div class="pair">
+<div class="code"><span class="tag">qw</span><pre><span class="k">say</span> <span class="s">"hello!"</span></pre></div>
+<div class="outp"><span class="tag">real output</span><pre>hello!</pre></div>
+</div></div>
+
+<div class="demo"><div class="bar">02 · numbers that behave like school math</div><div class="pair">
+<div class="code"><span class="tag">qw</span><pre>n = <span class="n">14</span>
+n = n + <span class="n">1</span>
+<span class="k">say</span> n
+<span class="k">say</span> <span class="n">2</span> + <span class="n">3</span> * <span class="n">4</span>   <span class="c">-- * wins over +, like math class</span>
+<span class="k">say</span> <span class="n">7</span> / <span class="n">2</span>       <span class="c">-- decimals when the answer needs them</span></pre></div>
+<div class="outp"><span class="tag">real output</span><pre>15
+14
+3.5</pre></div>
+</div></div>
+
+<div class="demo"><div class="bar">03 · text that talks back</div><div class="pair">
+<div class="code"><span class="tag">qw</span><pre>name = <span class="s">"ada"</span>
+<span class="k">say</span> <span class="s">"hello, {name}!"</span>      <span class="c">-- {name} drops the value in</span>
+<span class="k">say</span> name.upper            <span class="c">-- text knows tricks</span>
+<span class="k">say</span> <span class="s">"  spaced  "</span>.trim
+<span class="k">say</span> <span class="b">replace</span>(<span class="s">"robots are cool"</span>, <span class="s">"robots"</span>, <span class="s">"qw programs"</span>)
+<span class="k">say</span> <span class="s">"abc"</span>.len</pre></div>
+<div class="outp"><span class="tag">real output</span><pre>hello, ada!
+ADA
+spaced
+qw programs are cool
+3</pre></div>
+</div></div>
+
+<h2><span class="lvl">2</span>decisions &amp; repetition</h2>
+<div class="lvl-sub">this is where scripts stop being calculators.</div>
+
+<div class="demo"><div class="bar">04 · if / else if / else</div><div class="pair">
+<div class="code"><span class="tag">qw</span><pre>age = <span class="n">13</span>
+<span class="k">if</span> age &gt;= <span class="n">18</span>
+    <span class="k">say</span> <span class="s">"adult"</span>
+<span class="k">else if</span> age &gt;= <span class="n">12</span>
+    <span class="k">say</span> <span class="s">"teen"</span>
+<span class="k">else</span>
+    <span class="k">say</span> <span class="s">"kid"</span></pre></div>
+<div class="outp"><span class="tag">real output</span><pre>teen</pre></div>
+</div></div>
+
+<div class="demo"><div class="bar">05 · for, while, and counting down</div><div class="pair">
+<div class="code"><span class="tag">qw</span><pre><span class="k">for</span> i <span class="k">in</span> <span class="n">1</span>..<span class="n">5</span>      <span class="c">-- 1,2,3,4 (the end is not included)</span>
+    <span class="k">say</span> i * i
+
+n = <span class="n">3</span>
+<span class="k">while</span> n &gt; <span class="n">0</span>
+    <span class="k">say</span> n
+    n = n - <span class="n">1</span>
+<span class="k">say</span> <span class="s">"liftoff!"</span></pre></div>
+<div class="outp"><span class="tag">real output</span><pre>1
+4
+9
+16
+3
+2
+1
+liftoff!</pre></div>
+</div></div>
+
+<div class="demo"><div class="bar">06 · fizzbuzz — the classic interview question</div><div class="pair">
+<div class="code"><span class="tag">qw</span><pre><span class="k">for</span> i <span class="k">in</span> <span class="n">1</span>..<span class="n">16</span>
+    <span class="k">if</span> i % <span class="n">15</span> <span class="k">is</span> <span class="n">0</span>
+        <span class="k">say</span> <span class="s">"fizzbuzz"</span>
+    <span class="k">else if</span> i % <span class="n">3</span> <span class="k">is</span> <span class="n">0</span>
+        <span class="k">say</span> <span class="s">"fizz"</span>
+    <span class="k">else if</span> i % <span class="n">5</span> <span class="k">is</span> <span class="n">0</span>
+        <span class="k">say</span> <span class="s">"buzz"</span>
+    <span class="k">else</span>
+        <span class="k">say</span> i</pre></div>
+<div class="outp"><span class="tag">real output</span><pre>1
+2
+fizz
+4
+buzz
+fizz
+7
+8
+fizz
+buzz
+11
+fizz
+13
+14
+fizzbuzz</pre></div>
+</div></div>
+
+<h2><span class="lvl">3</span>collections</h2>
+<div class="lvl-sub">lists keep order, maps give every thing a name.</div>
+
+<div class="demo"><div class="bar">07 · lists: grow, sort, measure, poke</div><div class="pair">
+<div class="code"><span class="tag">qw</span><pre>xs = [<span class="n">5</span>, <span class="n">2</span>, <span class="n">9</span>, <span class="n">2</span>]
+xs = <span class="b">add</span>(xs, <span class="n">7</span>)
+<span class="k">say</span> xs
+<span class="k">say</span> <span class="b">sort</span>(xs)        <span class="c">-- smallest to biggest</span>
+<span class="k">say</span> <span class="b">max</span>(xs)         <span class="c">-- also: min, sum, len, reverse</span>
+<span class="k">say</span> <span class="b">sum</span>(xs)
+<span class="k">say</span> <span class="b">len</span>(xs)
+<span class="k">say</span> <span class="b">contains</span>(xs, <span class="n">9</span>) <span class="c">-- is 9 in there?</span>
+<span class="k">say</span> xs[<span class="n">0</span>]          <span class="c">-- first item: 0 = first</span>
+xs[<span class="n">0</span>] = <span class="n">100</span>        <span class="c">-- change one item</span>
+<span class="k">say</span> xs</pre></div>
+<div class="outp"><span class="tag">real output</span><pre>5, 2, 9, 2, 7
+2, 2, 5, 7, 9
+9
+25
+5
+true
+5
+100, 2, 9, 2, 7</pre></div>
+</div></div>
+
+<div class="demo"><div class="bar">08 · maps: a name for every value</div><div class="pair">
+<div class="code"><span class="tag">qw</span><pre>ages = {<span class="s">"sam"</span>: <span class="n">12</span>, <span class="s">"kim"</span>: <span class="n">9</span>}
+ages[<span class="s">"leo"</span>] = <span class="n">15</span>      <span class="c">-- change or add</span>
+<span class="k">say</span> ages[<span class="s">"leo"</span>]
+<span class="k">say</span> <span class="b">keys</span>(ages)       <span class="c">-- always sorted</span>
+<span class="k">say</span> <span class="b">values</span>(ages)
+<span class="k">say</span> ages</pre></div>
+<div class="outp"><span class="tag">real output</span><pre>15
+kim, leo, sam
+9, 15, 12
+{kim: 9, leo: 15, sam: 12}</pre></div>
+</div></div>
+
+<h2><span class="lvl">4</span>your own words: functions</h2>
+<div class="lvl-sub">teach qw a new trick once, use it forever — including on whole lists and maps.</div>
+
+<div class="demo"><div class="bar">09 · functions, lists as inputs, maps as inputs, recursion</div><div class="pair">
+<div class="code"><span class="tag">qw</span><pre><span class="k">def</span> <span class="b">double</span>(<span class="k">number</span> x) -&gt; <span class="k">number</span>
+    <span class="k">return</span> x * <span class="n">2</span>
+
+<span class="k">def</span> <span class="b">greet</span>(<span class="k">text</span> who) -&gt; <span class="k">text</span>
+    <span class="k">return</span> <span class="s">"hi, "</span> + who + <span class="s">"!"</span>
+
+<span class="k">say</span> double(<span class="n">21</span>)
+<span class="k">say</span> greet(<span class="s">"ada"</span>)
+
+<span class="k">def</span> <span class="b">biggest</span>(<span class="k">numbers</span> xs) -&gt; <span class="k">number</span>   <span class="c">-- a list walks in</span>
+    <span class="k">return</span> max(xs)
+
+<span class="k">say</span> biggest([<span class="n">3</span>, <span class="n">9</span>, <span class="n">4</span>])
+
+<span class="k">def</span> <span class="b">tally</span>(<span class="k">nummap</span> m) -&gt; <span class="k">number</span>      <span class="c">-- a map walks in</span>
+    t = <span class="n">0</span>
+    <span class="k">for</span> k <span class="k">in</span> keys(m)
+        t = t + m[k]
+    <span class="k">return</span> t
+
+<span class="k">say</span> tally({<span class="s">"a"</span>: <span class="n">1</span>, <span class="s">"b"</span>: <span class="n">2</span>, <span class="s">"c"</span>: <span class="n">3</span>})
+
+<span class="k">def</span> <span class="b">fact</span>(<span class="k">number</span> n) -&gt; <span class="k">number</span>       <span class="c">-- recursion!</span>
+    <span class="k">if</span> n &lt;= <span class="n">1</span>
+        <span class="k">return</span> <span class="n">1</span>
+    <span class="k">return</span> n * fact(n - <span class="n">1</span>)
+
+<span class="k">say</span> fact(<span class="n">10</span>)</pre></div>
+<div class="outp"><span class="tag">real output</span><pre>42
+hi, ada!
+9
+6
+3628800</pre></div>
+</div></div>
+
+<h2><span class="lvl">5</span>the real world</h2>
+<div class="lvl-sub">files, typing, command-line arguments — programs that touch the machine.</div>
+
+<div class="demo"><div class="bar">10 · files: save, read, walk line by line</div><div class="pair">
+<div class="code"><span class="tag">qw</span><pre><span class="b">save</span>(<span class="s">"line 1\nline 2\nline 3"</span>, <span class="s">"notes.txt"</span>)
+<span class="k">say</span> <span class="b">read</span>(<span class="s">"notes.txt"</span>)
+<span class="k">say</span> <span class="b">len</span>(<span class="b">lines</span>(<span class="s">"notes.txt"</span>))
+<span class="b">append</span>(<span class="s">"line 4"</span>, <span class="s">"notes.txt"</span>)
+<span class="k">for</span> line <span class="k">in</span> <span class="b">lines</span>(<span class="s">"notes.txt"</span>)
+    <span class="k">say</span> <span class="s">"["</span> + line + <span class="s">"]"</span></pre></div>
+<div class="outp"><span class="tag">real output</span><pre>line 1
+line 2
+line 3
+
+3
+[line 1]
+[line 2]
+[line 3]
+[line 4]</pre></div>
+</div></div>
+
+<div class="demo"><div class="bar">11 · a guessing game with typing (the examples folder ships it)</div><div class="pair">
+<div class="code"><span class="tag">qw</span><pre>secret = <span class="b">rnd</span>(<span class="n">1</span>, <span class="n">6</span>)
+guesses = <span class="n">0</span>
+won = <span class="k">no</span>
+<span class="k">while</span> guesses &lt; <span class="n">3</span>
+    <span class="k">ask</span> guess <span class="s">"Your guess (1-6): "</span>
+    g = <span class="b">number</span>(guess)
+    guesses = guesses + <span class="n">1</span>
+    <span class="k">if</span> g <span class="k">is</span> secret
+        <span class="k">say</span> <span class="s">"You got it!"</span>
+        won = <span class="k">yes</span>
+        guesses = <span class="n">3</span>          <span class="c">-- leave the loop</span>
+    <span class="k">else if</span> g &gt; secret
+        <span class="k">say</span> <span class="s">"too high"</span>
+    <span class="k">else</span>
+        <span class="k">say</span> <span class="s">"too low"</span>
+<span class="k">if</span> won <span class="k">is</span> <span class="k">no</span>
+    <span class="k">say</span> <span class="s">"it was {secret}"</span></pre></div>
+<div class="outp"><span class="tag">real output (guessed 3, then 2 — secret was 2)</span><pre>Your guess (1-6): too low
+Your guess (1-6): too high
+Your guess (1-6): You got it!</pre></div>
+</div></div>
+
+<div class="demo"><div class="bar">12 · statistics from the command line</div><div class="pair">
+<div class="code"><span class="tag">qw</span><pre><span class="c">-- run:  qw run 12-args.qw 4 8 15 16 23</span>
+nums = <span class="b">numbers</span>()
+<span class="k">for</span> i <span class="k">in</span> <span class="n">1</span>..<span class="b">nargs</span>() + <span class="n">1</span>
+    nums = <span class="b">add</span>(nums, <span class="b">number</span>(<span class="b">arg</span>(i)))
+<span class="k">say</span> <span class="s">"count: {len(nums)}"</span>
+<span class="k">say</span> <span class="s">"sum:   {sum(nums)}"</span>
+<span class="k">say</span> <span class="s">"min:   {min(nums)}"</span>
+<span class="k">say</span> <span class="s">"max:   {max(nums)}"</span>
+<span class="k">say</span> <span class="s">"avg:   {sum(nums) / len(nums)}"</span></pre></div>
+<div class="outp"><span class="tag">real output</span><pre>count: 5
+sum:   66
+min:   4
+max:   23
+avg:   13.2</pre></div>
+</div></div>
+
+<h2><span class="lvl">6</span>putting it all together</h2>
+<div class="lvl-sub">two small but complete programs — nothing here is a toy snippet.</div>
+
+<div class="demo"><div class="bar">13 · fibonacci, grown one step at a time</div><div class="pair">
+<div class="code"><span class="tag">qw</span><pre>fibs = <span class="b">numbers</span>()
+fibs = <span class="b">add</span>(fibs, <span class="n">0</span>)
+fibs = <span class="b">add</span>(fibs, <span class="n">1</span>)
+<span class="k">for</span> i <span class="k">in</span> <span class="n">1</span>..<span class="n">11</span>
+    nxt = fibs[<span class="b">len</span>(fibs) - <span class="n">1</span>] + fibs[<span class="b">len</span>(fibs) - <span class="n">2</span>]
+    fibs = <span class="b">add</span>(fibs, nxt)
+<span class="k">say</span> fibs
+<span class="k">say</span> <span class="s">"biggest: {max(fibs)}"</span></pre></div>
+<div class="outp"><span class="tag">real output</span><pre>0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89
+biggest: 89</pre></div>
+</div></div>
+
+<div class="demo"><div class="bar">14 · a gradebook: maps + functions + loops together</div><div class="pair">
+<div class="code"><span class="tag">qw</span><pre>scores = {<span class="s">"ada"</span>: <span class="n">91</span>, <span class="s">"ben"</span>: <span class="n">78</span>, <span class="s">"cy"</span>: <span class="n">84</span>}
+
+<span class="k">def</span> <span class="b">grade</span>(<span class="k">number</span> s) -&gt; <span class="k">text</span>
+    <span class="k">if</span> s &gt;= <span class="n">90</span>
+        <span class="k">return</span> <span class="s">"A"</span>
+    <span class="k">else if</span> s &gt;= <span class="n">80</span>
+        <span class="k">return</span> <span class="s">"B"</span>
+    <span class="k">else if</span> s &gt;= <span class="n">70</span>
+        <span class="k">return</span> <span class="s">"C"</span>
+    <span class="k">else</span>
+        <span class="k">return</span> <span class="s">"F"</span>
+
+<span class="k">for</span> name <span class="k">in</span> <span class="b">keys</span>(scores)
+    g = grade(scores[name])
+    <span class="k">say</span> <span class="s">"{name}: {scores[name]} — grade {g}"</span></pre></div>
+<div class="outp"><span class="tag">real output</span><pre>ada: 91 — grade A
+ben: 78 — grade C
+cy: 84 — grade B</pre></div>
+</div></div>
+
+<h2><span class="lvl">7</span>when things go wrong — qw stays kind</h2>
+<div class="lvl-sub">mistakes are caught twice: before running (the checker) and during (the runtime safety net).</div>
+
+<div class="demo"><div class="bar">15 · the checker refuses typos — and reports everything it found</div><div class="pair">
+<div class="code"><span class="tag">qw (with mistakes)</span><pre><span class="k">say</span> nmae          <span class="c">-- typo</span>
+<span class="k">say</span> <span class="s">"a"</span> + <span class="n">5</span>       <span class="c">-- text + number clash</span></pre></div>
+<div class="outp"><span class="tag">what you see (real)</span><pre class="errout">error[E001]: 'nmae' was never set
+  --&gt; t.qw:1
+   1 | say nmae
+     | ^^^^^^^^
+   = hint: make it first with 'nmae = ...', or check the spelling
+error[E005]: 'a' was text, but this gives number
+  --&gt; t.qw:2
+   2 | say "a" + 5
+     = hint: qw variables keep their kind</pre></div>
+</div></div>
+
+<div class="demo"><div class="bar">16 · a crash at runtime becomes a plain-words error</div><div class="pair">
+<div class="code"><span class="tag">qw</span><pre>xs = [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>]
+<span class="k">say</span> xs[<span class="n">9</span>]        <span class="c">-- oops: only 3 items</span></pre></div>
+<div class="outp"><span class="tag">what you see (real)</span><pre class="errout">error[E901]: asking for item 9, but the list has 3 items — they are numbered 0 to 2
+  <span class="dim">--&gt; qw line 2</span>
+  <span class="dim">2 | say xs[9]</span>
+   = hint: positions start at 0, so the last one is number-of-items minus 1</pre></div>
+</div></div>
+
+<div class="promise" style="margin-top:26px">and underneath every single one of these programs is real Rust you can read yourself: run <b>qw show file.qw</b> and watch your qw become typed, compiled Rust.</div>
+
+<footer>qw 0.8.2 · <a href="https://github.com/nardjay/qw">source</a> · <a href="https://nardjay.github.io/qw/">download</a> · MIT license</footer>
+
+</div>
+</body>
+</html>

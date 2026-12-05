@@ -17,7 +17,7 @@ mod play;
 mod prelude;
 use prelude::prelude_for;
 
-const VERSION: &str = "qw 0.8.2 — quick workflow: .qw -> rust";
+const VERSION: &str = "qw 0.8.3 — quick workflow: .qw -> rust";
 
 // ---------------- diagnostics ----------------
 
@@ -1765,12 +1765,20 @@ fn tr_block(
         // ---- again (Rust loop) / stop (break) / skip (continue) ----
         let lowtext = l.text.to_ascii_lowercase();
         if lowtext == "stop" {
+            if depth == 0 {
+                bail!(Diag::new(nline, "E003", "stop only means something inside a loop")
+                    .hint("stop ends a while/for/again loop — there is no loop here"));
+            }
             annot(out, nline, &l.text);
             out.push_str("break;\n");
             i += 1;
             continue;
         }
         if lowtext == "skip" || lowtext == "next" {
+            if depth == 0 {
+                bail!(Diag::new(nline, "E003", "skip only means something inside a loop")
+                    .hint("skip jumps to the next turn of a while/for/again loop — there is no loop here"));
+            }
             annot(out, nline, &l.text);
             out.push_str("continue;\n");
             i += 1;
