@@ -15,7 +15,7 @@ pub fn prelude_for(generated: &str) -> String {
         ("qw_sort(", "fn qw_sort<T: Clone + PartialOrd>(v: &[T]) -> Vec<T> {\n    let mut r = v.to_vec();\n    // simple insertion sort: clear, no surprises\n    for i in 1..r.len() {\n        let mut j = i;\n        while j > 0 && r[j - 1] > r[j] {\n            r.swap(j - 1, j);\n            j -= 1;\n        }\n    }\n    r\n}"),
         ("qw_reverse(", "fn qw_reverse<T: Clone>(v: &[T]) -> Vec<T> {\n    let mut r = v.to_vec();\n    r.reverse();\n    r\n}"),
         ("qw_args()", "fn qw_args() -> &'static Vec<String> {\n    static A: std::sync::OnceLock<Vec<String>> = std::sync::OnceLock::new();\n    A.get_or_init(|| std::env::args().skip(1).collect())\n}"),
-        ("qw_map_at(", "fn qw_map_at<V: Clone>(m: &std::collections::BTreeMap<String, V>, k: &String) -> V {\n    match m.get(k) {\n        Some(v) => v.clone(),\n        None => panic!(\"'{}' is not a key in this map\", k),\n    }\n}"),
+        ("qw_map_at(", "fn qw_map_at<V: Clone>(m: &std::collections::BTreeMap<String, V>, k: &String) -> V {\n    match m.get(k) {\n        Some(v) => v.clone(),\n        None => {\n            let keys: Vec<&str> = m.keys().map(|s| s.as_str()).take(8).collect();\n            if keys.is_empty() {\n                panic!(\"the map has no key '{}' in it — the map is empty\", k);\n            }\n            panic!(\"the map has no key '{}' in it — it only has: {}\", k, keys.join(\", \"));\n        }\n    }\n}"),
         ("qw_str_list(", "fn qw_str_list<T: std::fmt::Display>(v: &[T]) -> String {\n    v.iter().map(|x| x.to_string()).collect::<Vec<String>>().join(\", \")\n}"),
         ("qw_str_map(", "fn qw_str_map<V: std::fmt::Display>(m: &std::collections::BTreeMap<String, V>) -> String {\n    let mut ks: Vec<&String> = m.keys().collect();\n    ks.sort();\n    format!(\"{{{}}}\",\n        ks.iter().map(|k| format!(\"{}: {}\", k, m[*k])).collect::<Vec<String>>().join(\", \"))\n}"),
     ];
@@ -36,5 +36,105 @@ pub fn prelude_for(generated: &str) -> String {
             p.push('\n');
         }
     }
+    // runtime-error helpers are ALWAYS included: every program installs a
+    // panic hook that translates a crash into a friendly qw error with the
+    // original qw line. QW_SRC / QW_MAP consts are emitted by translate().
+    p.push_str(ERROR_HELPERS);
     p
 }
+
+// Compiled once per generated program next to the QW_SRC / QW_MAP consts.
+// Plain text output (no ANSI colors) so scripts output stays byte-stable.
+const ERROR_HELPERS: &str = r#"fn qw_panic_setup() {
+    std::panic::set_hook(Box::new(|info| {
+        let payload = info.payload();
+        let msg = if let Some(s) = payload.downcast_ref::<&str>() {
+            (*s).to_string()
+        } else if let Some(s) = payload.downcast_ref::<String>() {
+            s.clone()
+        } else {
+            "the program hit something unexpected".to_string()
+        };
+        qw_runtime_error(&msg, QW_RUNTIME_LINE.load(std::sync::atomic::Ordering::Relaxed));
+        std::process::exit(1);
+    }));
+}
+
+static QW_RUNTIME_LINE: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+
+fn qw_at_line(n: usize) {
+    QW_RUNTIME_LINE.store(n, std::sync::atomic::Ordering::Relaxed);
+}
+
+fn qw_num_after(s: &str, key: &str) -> Option<i64> {
+    let i = s.find(key)?;
+    let rest = &s[i + key.len()..];
+    let digits: String = rest
+        .chars()
+        .take_while(|c| (*c).is_ascii_digit())
+        .collect();
+    digits.parse().ok()
+}
+
+fn qw_explain(msg: &str) -> (&'static str, String, &'static str) {
+    // empty-list claims from qw_at / qw_set / pick / min / max
+    if msg.contains("empty list") {
+        return ("E901", format!("{} — there is nothing in the list yet", msg), "put something in first — add(xs, x) makes the list grow — or check len(xs) before looking inside");
+    }
+    // from qw_at / qw_set: "index 9 is outside a list of 3"
+    if msg.contains(" is outside a list of ") {
+        if let (Some(i), Some(n)) = (qw_num_after(msg, "index "), qw_num_after(msg, "outside a list of ")) {
+            if n == 0 {
+                return ("E901", "asking for an item of an empty list — there is nothing inside yet".to_string(), "put something in first — add(xs, x) makes the list grow — or check len(xs) before looking inside");
+            }
+            return ("E901", format!("asking for item {}, but the list has {} items — they are numbered 0 to {}", i, n, n - 1), "positions start at 0, so the last one is number-of-items minus 1 — len(xs) counts the items");
+        }
+        return ("E901", "the position you asked for is outside the list".to_string(), "check len(xs) to see how many items there are");
+    }
+    // direct Rust indexing, just in case
+    if msg.contains("index out of bounds") {
+        if let (Some(n), Some(i)) = (qw_num_after(msg, "the len is "), qw_num_after(msg, "but the index is ")) {
+            if n == 0 {
+                return ("E901", "asking for an item of an empty list — there is nothing inside yet".to_string(), "put something in first, or check len(xs) before looking inside");
+            }
+            return ("E901", format!("asking for item {}, but the list has {} items — they are numbered 0 to {}", i, n, n - 1), "positions start at 0, so the last one is number-of-items minus 1");
+        }
+        return ("E901", "the position you asked for is outside the list".to_string(), "check len(xs) to see how many items there are");
+    }
+    // pick / min / max from qw helpers
+    if msg.contains("from an empty list") {
+        return ("E901", format!("{} — there is nothing to take it from", msg), "fill the list before this line (add grows it), or check len(xs)");
+    }
+    // map miss — the message already lists the keys qw_map_at found
+    if msg.contains("the map has no key") {
+        return ("E902", msg.to_string(), "check the spelling, or use keys(m) to list every key the map really has");
+    }
+    if msg.starts_with("attempt to divide by zero") {
+        return ("E903", "dividing by zero — that question has no answer".to_string(), "guard the sum with an if first, like: if n ~= 0 { ... }");
+    }
+    if msg.contains("with overflow") {
+        if msg.contains("subtract") {
+            return ("E904", "a sum went below the lowest number whole numbers allow".to_string(), "if you need to go negative or very large, use a decimal instead — put a dot in the number (3.14)");
+        }
+        return ("E904", "a sum went past the highest number whole numbers allow".to_string(), "for very big answers use a decimal — put a dot in the number (3.14)");
+    }
+    // ask / read_line unwraps
+    if msg.contains("called `Result::unwrap()`") || msg.contains("called `Option::unwrap()`") {
+        return ("E905", "the program tried to read your typing, but the input has ended".to_string(), "run it in the playground (qw play) or from a terminal you can type in");
+    }
+    ("E990", format!("unexpected stop: {}", msg), "this looks like a qw bug, not a mistake in your program — please report it: github.com/nardjay/qw/issues")
+}
+
+fn qw_runtime_error(msg: &str, qw_line: usize) {
+    let (code, what, hint) = qw_explain(msg);
+    eprintln!("{}", format!("error[{}]: {}", code, what));
+    if qw_line >= 1 {
+        if let Some(t) = QW_SRC.get(qw_line - 1) {
+            let n = qw_line.to_string();
+            eprintln!("  --> qw line {}", n);
+            eprintln!("   {} | {}", n, t.trim_end());
+        }
+    }
+    eprintln!("   = hint: {}", hint);
+}
+"#;

@@ -1,0 +1,4 @@
+error[E902]: the map has no key 'kim' in it — it only has: sam
+  --> qw line 2
+   2 | say ages["kim"]
+   = hint: check the spelling, or use keys(m) to list every key the map really has

@@ -190,8 +190,6 @@ error[E001]: 'nmae' was never set
   = hint: make it first with 'nmae = ...', or check the spelling
 ```
 
-| code | meaning |
-|---|---|
 | E001 | a name was never set |
 | E002 | unknown function, or wrong number of inputs |
 | E003 | syntax (missing bracket, quote, etc.) |
@@ -201,11 +199,33 @@ error[E001]: 'nmae' was never set
 | E007 | indentation / block structure |
 | E008 | function return type mismatch |
 
-(Version 0.8.0: run cache — unchanged files rerun instantly; maps and lists can be
-def parameters and returns (nummap, textmap…, numbers, texts…); add/push, contains,
-replace, reverse, sort, min/max; typed empty lists numbers()/texts(); program arguments
-arg(n)/nargs(); playground Save button + autosave to playground-last.qw. Earlier:
-0.6.0 maps + item assignment + all-mistakes-at-once; 0.5.0 language + CLI only.)
+And if a program stops while it runs (not a check mistake — a run crash), qw turns
+the raw Rust panic into the same friendly style, pointing at the real qw line:
+
+```
+error[E901]: asking for item 9, but the list has 3 items — they are numbered 0 to 2
+  --> qw line 2
+   2 | say xs[9]
+   = hint: positions start at 0, so the last one is number-of-items minus 1 — len(xs) counts the items
+```
+
+| code | what stopped the program |
+|---|---|
+| E901 | an item doesn't exist: index into a list (empty, too short, or past the end) |
+| E902 | a map has no such key (it tells you the keys it does have) |
+| E903 | divided by zero |
+| E904 | a whole number got too big / too small for its type — use decimals (2.5) |
+| E905 | the program tried to read your typing but the input ended |
+| E990 | anything else — that looks like a qw bug, please report it |
+
+(Version 0.8.1: friendly runtime errors — a crash stops with a clear qw error that
+points at the real line: E901 bad index, E902 missing map key, E904 number too big;
+`def main` is refused as reserved. Version 0.8.0: run cache — unchanged files rerun
+instantly; maps and lists can be def parameters and returns (nummap, textmap…,
+numbers, texts…); add/push, contains, replace, reverse, sort, min/max; typed empty
+lists numbers()/texts(); program arguments arg(n)/nargs(); playground Save button +
+autosave to playground-last.qw. Earlier: 0.6.0 maps + item assignment +
+all-mistakes-at-once; 0.5.0 language + CLI only.)
 
 ## Test that nothing broke (one double-click)
 

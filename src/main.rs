@@ -17,7 +17,7 @@ mod play;
 mod prelude;
 use prelude::prelude_for;
 
-const VERSION: &str = "qw 0.8.0 — quick workflow: .qw -> rust";
+const VERSION: &str = "qw 0.8.1 — quick workflow: .qw -> rust";
 
 // ---------------- diagnostics ----------------
 
@@ -1441,6 +1441,15 @@ impl<'a> Ex<'a> {
 // returns the index of the first line NOT consumed
 fn annot(out: &mut String, line: usize, text: &str) {
     out.push_str(&format!("// qw {}: {}\n", line, text));
+    // the generated program tracks the current qw line, so a runtime error
+    // can point back here (see qw_panic_setup in the prelude)
+    out.push_str(&format!("qw_at_line({});\n", line));
+}
+
+// comment-only version for places that are NOT inside a function body
+// (like the `fn` header of a def), where a bare statement would be illegal
+fn annot_comment(out: &mut String, line: usize, text: &str) {
+    out.push_str(&format!("// qw {}: {}\n", line, text));
 }
 
 fn tr_block(
@@ -1560,7 +1569,7 @@ fn tr_block(
 
         // ---- def ----
         if let Some(rest) = after("def") {
-            annot(funs_out, nline, &l.text);
+            annot_comment(funs_out, nline, &l.text);
             if l.depth > 0 {
                 bail!(Diag::new(nline, "E007", "functions are defined at the top level, not inside if/while/def").hint("move this def to the start of a line"));
             }
@@ -1576,6 +1585,14 @@ fn tr_block(
                     format!("'{}' is already a function — pick a different name", name),
                 )
                 .hint("qw refuses duplicates on purpose"));
+            }
+            if name == "main" {
+                bail!(Diag::new(
+                    nline,
+                    "E002",
+                    format!("cannot name a function '{}' — that name is reserved", name),
+                )
+                .hint("pick another name, like start or go"));
             }
             // return type: after '->'
             let (head2, ret) = match rest.rsplit_once("->") {
@@ -2030,7 +2047,23 @@ pub(crate) fn translate(src: &str) -> Result<String, Vec<Diag>> {
         return Err(errs);
     }
     let body = format!("{}\nfn main() {{\n{}}}\n", funs_body, main_body);
-    Ok(format!("{}\n{}", prelude_for(&body), body))
+    let mut code = format!("{}\n{}", prelude_for(&body), body);
+
+    // ---- runtime-error setup -------------------------------------------
+    // The generated program tracks the current qw line (each statement sets
+    // it via qw_at_line, emitted next to the // qw N: annotation) and embeds
+    // the original qw source (QW_SRC). A panic hook installed at startup
+    // turns a crash into a friendly qw error with the real qw line shown.
+    if let Some(pos) = code.rfind("fn main() {\n") {
+        let cut = pos + "fn main() {\n".len();
+        code.insert_str(cut, "qw_panic_setup();");
+    }
+    let src_consts: Vec<String> = src.lines().map(|l| format!("{:?}", l)).collect();
+    code.push_str(&format!(
+        "\nconst QW_SRC: &[&str] = &[{}];\n",
+        src_consts.join(",")
+    ));
+    Ok(code)
 }
 
 pub(crate) fn render_all(diags: &[Diag], filename: &str, src: &str) -> String {    diags
@@ -2137,9 +2170,9 @@ fn main() {
             // 'run' optimizes nothing (fast compile): the program is tiny anyway.
             // 'build' keeps -O: that exe is meant to stay.
             let status = if cmd == "run" {
-                Command::new("rustc").arg("-C").arg("debuginfo=0").arg(&rs).arg("-o").arg(&out).status()
+                Command::new("rustc").arg("-C").arg("debuginfo=0").arg("-C").arg("overflow-checks=on").arg(&rs).arg("-o").arg(&out).status()
             } else {
-                Command::new("rustc").arg("-O").arg(&rs).arg("-o").arg(&out).status()
+                Command::new("rustc").arg("-O").arg("-C").arg("overflow-checks=on").arg(&rs).arg("-o").arg(&out).status()
             };
             match status {
                 Err(e) => {

@@ -1,0 +1,2 @@
+ages = {"sam": 12}
+say ages["kim"]
