@@ -1,0 +1,68 @@
+name: release
+
+# Builds a ready-to-run copy of qw for Windows, Linux and macOS
+# whenever a version tag like v0.8.0 is pushed, and attaches the
+# archives to the GitHub Release so people can download them
+# without installing anything.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            asset: qw-windows-x64.zip
+          - os: ubuntu-latest
+            asset: qw-linux-x64.tar.gz
+          - os: macos-latest
+            asset: qw-macos-arm64.tar.gz
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: run the frozen tests
+        run: cargo test --release
+        env:
+          CARGO_TERM_COLOR: never
+
+      - name: build
+        run: cargo build --release
+
+      - name: package (windows)
+        if: matrix.os == 'windows-latest'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item target/release/qw.exe dist/
+          Copy-Item README.md, START-HERE.md, LICENSE dist/
+          Copy-Item test.bat, play.bat, qw.bat dist/ -ErrorAction SilentlyContinue
+          Copy-Item tests, examples dist/ -Recurse
+          Compress-Archive -Path dist/* -DestinationPath qw-windows-x64.zip
+
+      - name: package (linux / macos)
+        if: matrix.os != 'windows-latest'
+        shell: bash
+        run: |
+          mkdir -p dist
+          cp target/release/qw dist/
+          cp README.md START-HERE.md LICENSE dist/
+          cp -r tests examples dist/
+          tar czf ${{ matrix.asset }} dist
+
+      - name: upload to the release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            qw-windows-x64.zip
+            qw-linux-x64.tar.gz
+            qw-macos-arm64.tar.gz

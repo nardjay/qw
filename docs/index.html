@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>qw — quick workflow</title>
+<meta name="description" content="A strict, beginner-friendly language that translates to real Rust. write it, run it, watch what it becomes.">
+<style>
+  :root {
+    --bg: #0d1117; --panel: #161b22; --line: #30363d;
+    --text: #e6edf3; --dim: #8b949e; --accent: #ff7b3d; --accent-2: #f78166;
+    --green: #3fb950; --mono: ui-monospace, Consolas, "Cascadia Mono", monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+  a { color: var(--accent-2); }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+
+  header { padding: 60px 0 30px; text-align: center; }
+  .logo { font-size: 72px; font-weight: 800; letter-spacing: -3px; }
+  .logo .q, .logo .w { color: var(--accent); }
+  .tagline { font-size: 20px; color: var(--dim); max-width: 620px; margin: 10px auto 0; }
+  .tagline b { color: var(--text); }
+
+  .badges { margin-top: 16px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .badges img { height: 20px; }
+
+  h2 { font-size: 26px; margin: 55px 0 18px; }
+  h2 .step { color: var(--accent); font-family: var(--mono); margin-right: 8px; }
+
+  .downloads {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px; margin-top: 10px;
+  }
+  .dl {
+    display: block; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 12px; padding: 20px 22px; text-decoration: none;
+    color: var(--text); transition: border-color .15s, transform .15s;
+  }
+  .dl:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .dl .os { font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+  .dl .file { font-family: var(--mono); font-size: 13px; color: var(--dim); margin-top: 6px; }
+  .dl .note { font-size: 12.5px; margin-top: 8px; }
+  .dl .tested { color: var(--green); }
+  .dl .untested { color: #d29922; }
+
+  .gitbox {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 18px 20px; font-family: var(--mono); font-size: 15px;
+  }
+  .gitbox .c { color: var(--dim); }
+
+  .install {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 22px 26px; margin-top: 10px;
+  }
+  .install ol { margin: 0 0 0 22px; }
+  .install li { margin: 8px 0; }
+  .install code { background: #21262d; border-radius: 6px; padding: 2px 7px; font-family: var(--mono); font-size: 14px; }
+
+  .shot { display: block; max-width: 100%; border-radius: 12px; border: 1px solid var(--line); margin: 14px auto 0; }
+  .caption { color: var(--dim); font-size: 14px; text-align: center; margin-top: 8px; }
+
+  .try {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 20px 24px; font-family: var(--mono); font-size: 15.5px; white-space: pre;
+    overflow-x: auto; margin-top: 10px;
+  }
+  .try .k { color: var(--accent-2); }
+  .try .s { color: #a5d6ff; }
+  .try .n { color: #7ee787; }
+
+  .honest {
+    background: rgba(210,153,34,.08); border: 1px solid rgba(210,153,34,.4);
+    border-radius: 12px; padding: 14px 20px; font-size: 14.5px; color: #e3b341;
+  }
+
+  footer { margin: 70px 0 50px; color: var(--dim); font-size: 14px; text-align: center; }
+  footer a { margin: 0 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo"><span class="q">q</span>w</div>
+    <p class="tagline"><b>quick workflow</b> — a strict, beginner-friendly language that translates to real Rust.<br>
+    write it, run it, watch what it becomes.</p>
+    <div class="badges">
+      <img alt="build" src="https://github.com/nardjay/qw/actions/workflows/build.yml/badge.svg">
+      <img alt="release" src="https://img.shields.io/github/v/release/nardjay/qw?include_prereleases&amp;label=version">
+    </div>
+  </header>
+
+  <h2><span class="step">01</span>download</h2>
+  <p style="color: var(--dim)">Pick your operating system — every button is the newest build, no install steps, no dependencies.
+  Unzip it, double-click <b>play.bat</b> (Windows) and you're running code in ten seconds.</p>
+  <div class="downloads">
+    <a class="dl" href="https://github.com/nardjay/qw/releases/latest/download/qw-windows-x64.zip">
+      <span class="os">🪟 Windows</span>
+      <div class="file">qw-windows-x64.zip</div>
+      <div class="note tested">✔ fully tested</div>
+    </a>
+    <a class="dl" href="https://github.com/nardjay/qw/releases/latest/download/qw-linux-x64.tar.gz">
+      <span class="os">🐧 Linux</span>
+      <div class="file">qw-linux-x64.tar.gz</div>
+      <div class="note untested">builds — not yet tested by real users</div>
+    </a>
+    <a class="dl" href="https://github.com/nardjay/qw/releases/latest/download/qw-macos-arm64.tar.gz">
+      <span class="os">🍎 macOS (Apple silicon)</span>
+      <div class="file">qw-macos-arm64.tar.gz</div>
+      <div class="note untested">builds — not yet tested by real users</div>
+    </a>
+  </div>
+
+  <h2><span class="step">02</span>or take it with git</h2>
+  <div class="gitbox">
+    <span class="c"># clone the source and build it yourself</span><br>
+    git clone https://github.com/nardjay/qw.git<br>
+    cd qw &amp;&amp; cargo run
+  </div>
+  <p style="color: var(--dim); font-size: 14px; margin-top: 8px">needs the Rust toolchain — <a href="https://rustup.rs">rustup.rs</a>. a tagged copy you can browse without git lives at
+  <a href="https://github.com/nardjay/qw">github.com/nardjay/qw</a>.</p>
+
+  <h2><span class="step">03</span>your first program</h2>
+  <div class="try"><span class="k">say</span> <span class="s">"hello!"</span>
+<span class="n">name</span> = <span class="k">ask</span> <span class="s">"what's your name?"</span>
+<span class="k">say</span> "hi, {name}!"</div>
+
+  <h2><span class="step">04</span>what it looks like</h2>
+  <img class="shot" src="playground.png" alt="the qw playground window">
+  <p class="caption">the qw playground — type code, press Run, see the output. same code always becomes the same readable Rust.</p>
+
+  <h2><span class="step">05</span>learn it</h2>
+  <div class="install">
+    <ol>
+      <li>open <b>START-HERE.md</b> from the download — 10 tiny verified lessons</li>
+      <li>or read the whole tour in the <a href="https://github.com/nardjay/qw#readme">README</a></li>
+      <li>browse runnable examples in <a href="https://github.com/nardjay/qw/tree/main/examples">examples/</a></li>
+    </ol>
+  </div>
+
+  <p style="margin-top: 40px">
+  <div class="honest">⚠ honest status: qw is young (v0.8.0). Windows is where everything has been tested.
+  The Linux and macOS builds compile and pass the same test kit in the cloud, but no real human has used them yet.
+  If something breaks on your machine, that is a valuable bug report: <a href="https://github.com/nardjay/qw/issues">open an issue</a>.</div>
+  </p>
+
+  <footer>
+    MIT license · made for people who are tired of "just use the command line"<br><br>
+    <a href="https://github.com/nardjay/qw">source</a> ·
+    <a href="https://github.com/nardjay/qw/releases">all versions</a> ·
+    <a href="https://github.com/nardjay/qw/issues">report a bug</a>
+  </footer>
+
+</div>
+</body>
+</html>
