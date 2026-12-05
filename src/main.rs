@@ -10,6 +10,7 @@
 // Synonym spellings (say/echo/print/show, yes/no/true/false, is/==) emit identical Rust.
 
 use std::collections::HashMap;
+use std::io::IsTerminal;
 use std::path::PathBuf;
 use std::process::Command;
 
@@ -17,7 +18,7 @@ mod play;
 mod prelude;
 use prelude::prelude_for;
 
-const VERSION: &str = "qw 0.8.4 — quick workflow: .qw -> rust";
+const VERSION: &str = "qw 0.8.5 — quick workflow: .qw -> rust";
 
 // ---------------- diagnostics ----------------
 
@@ -38,7 +39,10 @@ impl Diag {
         self
     }
     fn render(&self, filename: &str, src: &str) -> String {
-        let color = std::env::var("NO_COLOR").is_err();
+        // colors only for human eyes: a real terminal, and NO_COLOR not set.
+        // redirected output (test files, CI logs) stays plain so byte-for-byte
+        // frozen tests are stable everywhere.
+        let color = std::env::var("NO_COLOR").is_err() && std::io::stderr().is_terminal();
         let (red, bold, dim, off) = if color {
             ("\x1b[31m", "\x1b[1m", "\x1b[2m", "\x1b[0m")
         } else {

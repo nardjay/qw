@@ -1,6 +1,6 @@
-[31m[1merror[E003][0m: [1mstop only means something inside a loop[0m
-  [2m-->[0m stop.qw:2
-  [2m |[0m
-[2m 2 |[0m stop
-  [2m |[0m [31m^^^^[0m
-  [2m = [1mhint:[0m stop ends a while/for/again loop — there is no loop here
+error[E003]: stop only means something inside a loop
+  --> stop.qw:2
+   |
+ 2 | stop
+   | ^^^^
+   = hint: stop ends a while/for/again loop — there is no loop here
